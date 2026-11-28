@@ -1,0 +1,16 @@
+index.ts
+  h_7037025082b470 5-10,28-29,32,36,38,58,60
+package.json
+  h_7037025082b470 16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8d9337aa6665570c7de3be89e5445330b2f8d1d6",
+  "prompts": {},
+  "humans": {
+    "h_7037025082b470": {
+      "author": "forfindo <3530766280@qq.com>"
+    }
+  }
+}
