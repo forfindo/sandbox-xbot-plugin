@@ -2,7 +2,12 @@ import {type ExecResult, definePlugin} from "@xopenbot/plugin";
 import {init, exec, saveCtx} from "@xopenbot/sandbox"
 import type {MessageEvent} from "@xopenbot/onebot";
 
-const plugin = definePlugin({
+export interface SandboxConfig {
+  master: string[];
+  botAPI: string[];
+}
+
+const plugin = definePlugin<SandboxConfig>()({
   info: {
     name: "sandbox",
     version: "1.0.0",
@@ -20,21 +25,17 @@ const plugin = definePlugin({
       }
     }
   },
-  async init(ctx) {
-    // @ts-ignore
-    await init([ctx.bot], {
-      master: ['3530766280'],
-      botAPI: ["getMessage"]
-    })
+  async init({bot, config}) {
+    await init([bot], config);
     return {};
   },
-  loadCommand(ctx) {
+  loadCommand() {
     return [
       {
         name: "exec",
-        pattern: /(?:)/,
+        pattern: ['*'],
         priority: 9,
-        execute: function (input: string, ctx, args?: string[]) {
+        execute: function (input: string, ctx) {
           const event = ctx.raw_event as MessageEvent;
           exec({
             ...event
@@ -54,9 +55,9 @@ const plugin = definePlugin({
       },
       {
         name: "save",
-        pattern: /^sandbox\s+save/,
+        pattern: ["sandbox save"],
         priority: 9,
-        execute: function (): Promise<ExecResult | undefined> | ExecResult | undefined {
+        execute: function () {
           saveCtx();
           return {
             content: [
